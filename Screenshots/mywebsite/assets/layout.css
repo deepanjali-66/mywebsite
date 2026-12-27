@@ -1,0 +1,159 @@
+.muted{color:var(--muted)}
+.flash{padding:12px 14px;border-radius:10px;margin-bottom:16px;font-size:.95rem}
+.flash.ok{background:#dcfce7;color:#166534}
+.flash.err{background:#fee2e2;color:#b91c1c}
+.panel{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(15,23,42,.06);margin-bottom:20px}
+.panel.nopad{padding:0;overflow:hidden}
+.panel-title{color:var(--navy);margin-bottom:12px;font-size:1.05rem}
+button.btn,.btn-sm{border:0;cursor:pointer;font:inherit}
+.btn-sm{padding:7px 14px;font-size:.85rem;border-radius:8px;display:inline-block;background:var(--teal);color:#fff}
+.btn-sm:hover{background:var(--teal-d)}
+.btn-light.btn-sm{background:#fff;color:var(--navy);border:1px solid var(--border)}
+.btn-danger{background:#dc2626!important;color:#fff!important}
+
+/* forms */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.fg label{display:block;font-size:.85rem;font-weight:600;color:#475569;margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;background:#fff;color:var(--text)}
+.fg input:focus,.fg select:focus,.fg textarea:focus,.search input:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+.err-text{color:#b91c1c;font-size:.8rem;margin-top:4px}
+.form-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.search{display:flex;gap:8px;margin-bottom:16px}
+.search input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;background:#fff}
+
+/* tables */
+table.data{width:100%;border-collapse:collapse}
+table.data th{background:#f8fafc;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:12px 16px}
+table.data td{padding:13px 16px;border-top:1px solid #e2e8f0;vertical-align:middle}
+table.data tr:hover td{background:#f8fafc}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600}
+.badge.ok{background:#dcfce7;color:#166534}
+.badge.wait{background:#fef3c7;color:#92400e}
+.badge.off{background:#e2e8f0;color:#475569}
+
+/* recent activity */
+.activity{list-style:none}
+.activity li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #e2e8f0}
+.activity li:first-child{border-top:0}
+.activity small{color:var(--muted);white-space:nowrap}
+
+/* mobile: table rows become cards */
+@media(max-width:700px){
+  .form-grid{grid-template-columns:1fr}
+  .search{flex-wrap:wrap}
+  .panel{padding:16px}
+  .panel.nopad{background:transparent;box-shadow:none;overflow:visible}
+  table.data thead{display:none}
+  table.data,table.data tbody{display:block}
+  table.data tr{display:block;background:#fff;border-radius:14px;padding:8px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+  table.data td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;padding:7px 0;text-align:right;word-break:break-word}
+  table.data td::before{content:attr(data-label);font-weight:600;color:var(--muted);text-align:left;font-size:.85rem;flex-shrink:0}
+  table.data td[data-label=""]::before{display:none}
+  table.data td[data-label=""]{justify-content:flex-end}
+  table.data tr:hover td{background:transparent}
+}
+/* ---------- Top bar ---------- */
+.app-top{position:fixed;top:0;left:0;right:0;height:60px;background:#fff;border-bottom:1px solid #e2e8f0;
+  display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:60}
+.app-left{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--border);
+  background:#fff;border-radius:10px;font-size:1.3rem;color:var(--navy);cursor:pointer}
+.logo-link{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--navy)}
+.logo-box{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0f766e,#1e3a5f)}
+.admin-wrap{position:relative}
+.admin-btn{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:30px;
+  padding:4px 14px 4px 4px;cursor:pointer;font:inherit;color:var(--navy)}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:.85rem}
+.dropdown{top:46px}
+.logout-link{display:flex;align-items:center;gap:10px;color:#b91c1c}
+
+/* ---------- Sidebar ---------- */
+.sidebar{position:fixed;top:60px;left:0;bottom:0;width:230px;background:var(--navy);padding:16px 12px;
+  overflow-y:auto;z-index:50;transition:transform .25s}
+.sidebar a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:#cbd9ec;margin-bottom:4px}
+.sidebar a svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.sidebar a:hover{background:rgba(255,255,255,.1);color:#fff}
+.sidebar a.active{background:var(--teal);color:#fff}
+.sidebar a.sub{margin-left:14px;font-size:.95rem;border-left:2px solid rgba(255,255,255,.15);border-radius:0 10px 10px 0}
+.overlay{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(15,23,42,.45);z-index:45}
+
+/* ---------- Main ---------- */
+.main{margin-left:230px;padding:84px 24px 30px}
+
+/* ---------- Student Dashboard table header (like example) ---------- */
+.dash-head{background:linear-gradient(90deg,#1b6a9c,#1e3a5f);color:#fff;padding:14px 18px;border-radius:14px 14px 0 0;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.view-all{background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:6px 12px;font-size:.85rem;font-weight:500}
+.view-all:hover{background:rgba(255,255,255,.3)}
+.dash-panel{border-radius:14px;overflow:hidden}
+
+/* ---------- Mobile ---------- */
+@media(max-width:900px){
+  .menu-btn{display:flex}
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:none}
+  .overlay.open{display:block}
+  .main{margin-left:0;padding:78px 14px 24px}
+  .app-top{padding:0 12px}
+}
+@media(max-width:700px){
+  .admin-name{display:none}
+  .admin-btn{padding:4px 10px 4px 4px}
+  .dash-head{border-radius:14px;margin-bottom:12px}
+  .dash-panel{overflow:visible}
+}
+
+/* ---------- Single-column form card (Course / Student) ---------- */
+.form-card{max-width:560px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(15,23,42,.06);overflow:hidden}
+.form-card .dash-head{border-radius:0;margin-bottom:0}
+.form-card form{padding:22px}
+.form-card .fg{margin-bottom:16px}
+.form-card .form-actions{margin-top:8px}
+.btn-block{width:100%;padding:12px}
+.hint{font-size:.82rem;color:var(--muted);margin-top:5px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:700px){
+  .form-card form{padding:16px}
+  .row-actions{justify-content:flex-end}
+}
+
+/* ---------- Popup-box form (NIELIT signup jaisa, medium size): label left, field right ---------- */
+.modal-wrap{display:flex;justify-content:center;padding:4px 0 10px}
+.modal-box{width:100%;max-width:440px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;
+  box-shadow:0 14px 36px rgba(15,23,42,.16);padding:20px 24px 18px}
+.modal-logo{text-align:center;margin-bottom:14px}
+.modal-logo .logo-box{width:40px;height:40px;border-radius:12px;margin:0 auto 6px}
+.modal-logo .logo-box svg{width:20px;height:20px}
+.modal-logo h3{color:var(--navy);font-size:1.05rem}
+.mrow{display:grid;grid-template-columns:105px 1fr;gap:10px;align-items:start;margin-bottom:11px}
+.mrow>label{font-size:.82rem;font-weight:600;color:#475569;padding-top:9px}
+.mfield input,.mfield select,.mfield textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;
+  background:#eaf1fb;font:inherit;font-size:.9rem;color:var(--text)}
+.mfield input:focus,.mfield select:focus,.mfield textarea:focus{outline:0;border-color:var(--teal);background:#fff;
+  box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+.mfield textarea{resize:vertical;height:68px}
+.mfield .err-text{font-size:.76rem}
+.mfield .hint{font-size:.76rem}
+.modal-submit{width:100%;padding:10px;border:0;border-radius:7px;background:var(--teal);color:#fff;font-size:.95rem;
+  font-weight:600;cursor:pointer;margin-top:2px}
+.modal-submit:hover{background:var(--teal-d)}
+.modal-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.btn-close{background:#e5546b;color:#fff;border-radius:7px;padding:6px 16px;font-size:.85rem}
+.btn-close:hover{background:#d1405a}
+@media(max-width:600px){
+  .modal-box{padding:16px 14px 14px;max-width:420px}
+  .mrow{grid-template-columns:1fr;gap:4px;margin-bottom:10px}
+  .mrow>label{padding-top:0}
+}
+
+/* ---------- Table me line (grid): column aur row ke beech line, data mix na lage ---------- */
+@media(min-width:701px){
+  table.data{border-collapse:collapse}
+  table.data th,table.data td{border:1px solid #cfd8e3}
+  table.data th{background:#e9eff7;color:#1e3a5f}
+  table.data tbody tr:nth-child(even) td{background:#f8fafc}
+  table.data tbody tr:hover td{background:#eef6f5}
+}
